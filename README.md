@@ -5,7 +5,7 @@
 
 **Two dedicated tab and sidebar views for your tasks.**
 
-View and filter all the tasks in your vault in a dedicated editor tab or a sidebar panel. Built as a companion to the popular Tasks plugin.
+View and filter all the tasks in your vault in a dedicated editor tab or a sidebar panel, and improve the appearance of task metadata inside the editor. Built as a companion to the popular Tasks plugin.
 
 ![badge](https://shieldcn.dev/badge/release-v0.0.10.svg?split=true&color=0088ff&labelColor=8e8e93&valueColor=f2f2f7&labelTextColor=48484a) [![badge](https://shieldcn.dev/badge/obsidian-≤1.5.0.svg?split=true&logo=obsidian&logoColor=8b5cf6&color=8b5cf6&labelColor=8e8e93&valueColor=f2f2f7&labelTextColor=48484a)](https://obsidian.md) [![badge](https://shieldcn.dev/github/kandacesiobhanwalker/obsidian-tasks-companion/license.svg?split=true&color=0088ff&labelColor=8e8e93&valueColor=f2f2f7&labelTextColor=48484a)](https://github.com/kandacesiobhanwalker/obsidian-tasks-companion) 
 
