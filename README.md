@@ -11,6 +11,8 @@ View and filter all the tasks in your vault in a dedicated editor tab or a sideb
 
 </div>
 
+---
+
 Displays Tasks emoji dates as theme-aware pills with Lucide icons and dates. Supports due, scheduled, start, created, completed and cancelled dates. Dates remain unchanged in the saved Markdown.
 
 In Live Preview, putting the caret in a date or selecting it reveals its original syntax. Source mode stays unchanged. Reading view and Tasks query results receive the same date pills. Invalid dates and dates inside code or links are left alone.
@@ -33,8 +35,6 @@ v0.0.4: Bridge the strikethrough across Lucide icons on completed tasks in Live 
 v0.0.3: Renamed to Tasks Companion (existing internal ID retained for seamless upgrades). Due dates today are red and bold; days 1–3 orange and bold; days 4–7 yellow and bold; later dates through one calendar month green and normal weight. Other dates use the theme colour and normal weight. Urgency colours use matching text/icons with a soft 10% background, consistent with native tags. Uses local calendar dates, clamps month ends and refreshes within 30 seconds after midnight or waking the app.
 
 v0.0.2: Date pills use native tag padding and font weight, with inline text layout for matching baselines and height.
-
----
 
 ## License
 (GPL 3.0)[LICENSE]
