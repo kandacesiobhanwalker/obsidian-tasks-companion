@@ -37,4 +37,4 @@ v0.0.3: Renamed to Tasks Companion (existing internal ID retained for seamless u
 v0.0.2: Date pills use native tag padding and font weight, with inline text layout for matching baselines and height.
 
 ## License
-(GPL 3.0)[LICENSE]
+[GPL 3.0](LICENSE)
