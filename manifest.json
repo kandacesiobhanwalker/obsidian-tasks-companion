@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-tasks-companion",
+  "name": "Tasks Companion",
+  "version": "0.0.10",
+  "minAppVersion": "1.5.0",
+  "description": "Your to-do list at a glance.",
+  "author": "Kandace",
+  "authorUrl": "https://github.com/kandacesiobhanwalker/obsidian-tasks-companion",
+  "isDesktopOnly": false
+}

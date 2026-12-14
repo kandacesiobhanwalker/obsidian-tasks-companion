@@ -1,0 +1,376 @@
+/* Theme-aware pills. Override these variables in your own snippet if desired. */
+.tvm-date-pill {
+  --tvm-pill-background: var(--tag-background);
+  --tvm-pill-color: var(--tag-color);
+  display: inline;
+  vertical-align: baseline;
+  padding: var(--tag-padding-y, 0.2em) var(--tag-padding-x, 0.65em);
+  border: var(--tag-border-width, 0px) solid var(--tag-border-color, transparent);
+  border-radius: var(--tag-radius, 1em);
+  background: var(--tvm-pill-background);
+  color: var(--tvm-pill-color);
+  font-family: var(--font-text);
+  font-size: var(--tag-size, 0.85em);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.tvm-date-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 0.3em;
+  vertical-align: -0.125em;
+  line-height: 1;
+}
+.tvm-date-icon svg { display: block; width: 1em; height: 1em; stroke-width: 1.8; }
+@media print { .tvm-date-pill { border: 1px solid currentColor; } }
+
+/* Due and scheduled dates share the theme's soft urgency styling. */
+.tvm-date-pill[data-tvm-due-band="today"] { --tvm-urgency-color: #ef7777; }
+.tvm-date-pill[data-tvm-due-band="three-days"] { --tvm-urgency-color: #efa54f; }
+.tvm-date-pill[data-tvm-due-band="week"] { --tvm-urgency-color: #f1ca01; }
+.tvm-date-pill[data-tvm-due-band="month"] { --tvm-urgency-color: #8fc98a; }
+.tvm-date-pill:is([data-tvm-due-band="today"], [data-tvm-due-band="three-days"], [data-tvm-due-band="week"], [data-tvm-due-band="month"]) {
+  --tvm-pill-color: var(--tvm-urgency-color);
+  --tvm-pill-background: color-mix(in srgb, var(--tvm-urgency-color) 10%, transparent);
+  border-color: color-mix(in srgb, var(--tvm-urgency-color) 15%, transparent);
+}
+.tvm-date-pill[data-tvm-type="due"]:is([data-tvm-due-band="today"], [data-tvm-due-band="three-days"], [data-tvm-due-band="week"]) { font-weight: 700; }
+
+/* SVGs do not inherit text-decoration. Bridge the icon and its trailing gap. */
+.tvm-date-icon { position: relative; }
+body:not(.strike-lists-off) :is(
+  .HyperMD-task-line[data-task="x"],
+  .HyperMD-task-line[data-task="X"]
+) .tvm-date-icon::after,
+body:not(.strike-lists-off) .task-list-item:is([data-task="x"], [data-task="X"], [data-task-status-type="DONE"]) > .tvm-date-pill .tvm-date-icon::after,
+body:not(.strike-lists-off) .task-list-item:is([data-task="x"], [data-task="X"], [data-task-status-type="DONE"]) > :not(ul):not(ol) .tvm-date-icon::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 1.3em;
+  height: 1px;
+  background: var(--checklist-done-color, var(--text-muted));
+}
+
+.tvm-task-id[hidden],
+.tvm-hide-task-ids .plugin-tasks-list-item .task-id {
+  display: none;
+}
+
+.view-content.tvm-sidebar {
+  container: tvm-tasks-tab / inline-size;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  padding: 0;
+  overflow: hidden;
+}
+
+.tvm-sidebar-layout {
+  position: relative;
+  display: grid;
+  --tvm-action-height: 38px;
+  --tvm-action-inset: var(--size-4-3);
+  --tvm-popup-bottom: calc(var(--tvm-action-height) + 2 * var(--tvm-action-inset));
+  --tvm-sidebar-inset: var(--size-4-2);
+  grid-template-columns: clamp(11rem, 30%, 17rem) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--tvm-sidebar-inset);
+  min-height: 0;
+  padding: var(--tvm-sidebar-inset);
+}
+
+.mod-root .tvm-sidebar-layout {
+  column-gap: var(--size-4-6);
+}
+
+.tvm-sidebar-views {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-2);
+  align-self: stretch;
+  overflow: auto;
+  padding: var(--size-4-2);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+
+.tvm-sidebar-pane {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--size-4-2) var(--size-4-2) var(--tvm-popup-bottom) 0;
+}
+
+.tvm-sidebar-views button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  gap: var(--size-4-2);
+  min-width: 0;
+  height: auto;
+  min-height: var(--input-height);
+  padding: var(--size-2-2) var(--size-4-2);
+  border-radius: var(--radius-s);
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  text-align: start;
+}
+
+.tvm-sidebar-divider {
+  flex: 0 0 auto;
+  width: auto;
+  margin: var(--size-2-2) var(--size-4-2);
+  border: 0;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.tvm-sidebar-view-label {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.tvm-sidebar-views button:hover,
+.tvm-sidebar-views button[aria-pressed="true"] {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.tvm-sidebar-actions {
+  position: absolute;
+  inset-inline-end: var(--tvm-action-inset);
+  bottom: var(--tvm-action-inset);
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: var(--size-4-2);
+}
+
+.tvm-sidebar-actions button.tvm-sidebar-action {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: var(--tvm-action-height);
+  padding: 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  background: var(--background-secondary);
+  box-shadow: var(--shadow-s);
+  color: var(--text-normal);
+  --icon-size: 17px;
+}
+
+.tvm-sidebar-actions button.tvm-sidebar-action:hover,
+.tvm-sidebar-actions button.tvm-sidebar-action[aria-expanded="true"] {
+  background: var(--background-modifier-hover);
+}
+
+.tvm-sidebar-actions button.tvm-sidebar-action-active {
+  color: var(--text-accent);
+}
+
+.mod-root .tvm-sidebar-action-views {
+  display: none !important;
+}
+
+.tvm-sidebar-popover,
+.tvm-sidebar-layout:not(.mod-root *) .tvm-sidebar-views {
+  position: absolute;
+  z-index: 2;
+  bottom: var(--tvm-popup-bottom);
+  inset-inline-end: var(--tvm-action-inset);
+  width: min(17rem, calc(100% - 2 * var(--tvm-action-inset)));
+  max-height: max(0px, calc(100% - var(--tvm-popup-bottom) - var(--tvm-action-inset)));
+  overflow: auto;
+  padding: var(--size-4-2);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  background: var(--background-secondary);
+  box-shadow: var(--shadow-s);
+}
+
+.tvm-sidebar-popover[hidden],
+.tvm-sidebar-layout:not(.mod-root *) .tvm-sidebar-views:not(.tvm-sidebar-popup-open) {
+  display: none;
+}
+
+.tvm-sidebar-search {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.tvm-sidebar-search input {
+  flex: 1;
+  min-width: 0;
+}
+
+.tvm-sidebar-sort {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-2);
+}
+
+.tvm-sidebar-sort button {
+  justify-content: start;
+  flex-shrink: 0;
+}
+
+.tvm-sidebar-sort button[aria-pressed="true"] {
+  color: var(--text-accent);
+}
+
+.tvm-sidebar-layout:not(.mod-root *) {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.tvm-sidebar-layout:not(.mod-root *) .tvm-sidebar-pane {
+  padding-inline: var(--size-4-1);
+}
+
+.tvm-sidebar-layout:not(.mod-root *) .tvm-sidebar-actions,
+.tvm-sidebar-layout:not(.mod-root *) .tvm-sidebar-popover,
+.tvm-sidebar-layout:not(.mod-root *) .tvm-sidebar-views {
+  inset-inline-start: var(--tvm-action-inset);
+  margin-inline: auto;
+}
+
+@container tvm-tasks-tab (max-width: 480px) {
+  .mod-root .tvm-sidebar-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .mod-root .tvm-sidebar-views {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-height: min(32vh, 9rem);
+  }
+
+  .mod-root .tvm-sidebar-divider {
+    display: none;
+  }
+
+  .mod-root .tvm-sidebar-pane {
+    padding-inline: var(--size-4-1);
+  }
+}
+
+.tvm-sidebar-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  --icon-size: var(--icon-s);
+}
+
+.tvm-sidebar-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+  padding-block: var(--size-4-3) var(--size-4-1);
+}
+
+.tvm-sidebar-header h3 {
+  margin: 0;
+  font-size: var(--font-ui-large);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.tvm-sidebar-header > span,
+.tvm-sidebar-empty {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.tvm-sidebar-results.markdown-preview-view {
+  height: auto;
+  overflow: visible;
+  padding: 0;
+  font-size: var(--font-ui-small);
+}
+
+.tvm-sidebar-task {
+  padding-block: var(--size-4-2);
+}
+
+.tvm-sidebar-task > ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tvm-sidebar-task > ul > li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--size-4-2);
+  margin: 0;
+}
+
+.tvm-sidebar-task > ul > li > input.task-list-item-checkbox {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.tvm-sidebar-task-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tvm-sidebar-task-text > p {
+  margin: 0;
+}
+
+.tvm-sidebar-task-text a.tag {
+  border-radius: var(--tag-radius, 1em);
+  padding: var(--tag-padding-y, 0.1em) var(--tag-padding-x, 0.5em);
+  color: var(--tag-color);
+  background-color: var(--tag-background);
+  text-decoration: none;
+}
+
+.tvm-sidebar-task-text a.tag:hover {
+  color: var(--tag-color-hover);
+  background-color: var(--tag-background-hover);
+}
+
+.tvm-sidebar button.tvm-sidebar-source {
+  display: inline-flex;
+  align-items: baseline;
+  vertical-align: baseline;
+  line-height: inherit;
+  gap: var(--size-2-2);
+  height: auto;
+  padding: var(--size-2-1) var(--size-2-2);
+  margin-inline-start: var(--size-2-2);
+  max-width: calc(100% - var(--size-2-2));
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.tvm-sidebar button.tvm-sidebar-source:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.tvm-sidebar-source > .tvm-sidebar-icon {
+  align-self: center;
+}
+
+.tvm-sidebar-source > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

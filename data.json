@@ -1,0 +1,68 @@
+{
+  "hideTaskIds": true,
+  "sidebarViews": [
+    {
+      "id": "today",
+      "label": "Today",
+      "icon": "calendar"
+    },
+    {
+      "id": "upcoming",
+      "label": "Upcoming",
+      "icon": "calendar-days"
+    },
+    {
+      "id": "all",
+      "label": "All Open",
+      "icon": "list-todo"
+    },
+    {
+      "id": "in-progress",
+      "label": "In Progress",
+      "icon": "circle-dashed"
+    },
+    {
+      "id": "questions",
+      "label": "Questions",
+      "icon": "circle-help"
+    },
+    {
+      "id": "custom-1795979995845-r0w3x4iga9g",
+      "kind": "checkbox",
+      "label": "Ideas",
+      "value": "I"
+    },
+    {
+      "id": "done",
+      "label": "Done",
+      "icon": "circle-check"
+    },
+    {
+      "id": "note",
+      "label": "This Note",
+      "icon": "file-text",
+      "enabled": false
+    },
+    {
+      "id": "custom-1795979976132-qdcl5gt2fp8",
+      "kind": "folder",
+      "label": "Inbox",
+      "value": "Inbox"
+    },
+    {
+      "id": "custom-1795979957083-adulwdun9ko",
+      "kind": "folder",
+      "label": "Diary",
+      "value": "Diary"
+    },
+    {
+      "id": "custom-1795979982974-ljfvqstemna",
+      "kind": "folder",
+      "label": "Studio",
+      "value": "Studio"
+    }
+  ],
+  "excludedFolders": [
+    "Documentation"
+  ]
+}
